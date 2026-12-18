@@ -19,7 +19,7 @@ jobs:
 
       - name: Install go-task
         run: |
-          go install github.com/go-task/task/v3/cmd/task@latest
+          go install github.com/go-task/task/v3/cmd/task@v3.55.0
           echo "$HOME/go/bin" >> $GITHUB_PATH
 
       - name: Install dev tools
