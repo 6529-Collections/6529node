@@ -64,8 +64,7 @@ loop:
 func TestNewNetworkTransport_TableDriven(t *testing.T) {
 	logger := zaptest.NewLogger(t)
 	defer func() { _ = logger.Sync() }()
-	zap.ReplaceGlobals(logger)
-	defer zap.ReplaceGlobals(zap.NewNop())
+	defer zap.ReplaceGlobals(logger)()
 
 	tests := []struct {
 		name          string
@@ -169,8 +168,7 @@ func TestNewNetworkTransport_TableDriven(t *testing.T) {
 func TestNewNetworkTransport_ConcurrencyTokenReleasedOnError(t *testing.T) {
 	logger := zaptest.NewLogger(t)
 	defer func() { _ = logger.Sync() }()
-	zap.ReplaceGlobals(logger)
-	defer zap.ReplaceGlobals(zap.NewNop())
+	defer zap.ReplaceGlobals(logger)()
 
 	resetConcurrency()
 	overrideLibp2pTransportFunc(t)
@@ -216,8 +214,7 @@ done:
 func TestNewNetworkTransport_Concurrency(t *testing.T) {
 	logger := zaptest.NewLogger(t)
 	defer func() { _ = logger.Sync() }()
-	zap.ReplaceGlobals(logger)
-	defer zap.ReplaceGlobals(zap.NewNop())
+	defer zap.ReplaceGlobals(logger)()
 
 	t.Run("Context canceled while waiting for token", func(t *testing.T) {
 		resetConcurrency()
@@ -304,8 +301,7 @@ func TestNewNetworkTransport_Concurrency(t *testing.T) {
 func TestNewNetworkTransport_Concurrency_DeadlineExpires(t *testing.T) {
 	logger := zaptest.NewLogger(t)
 	defer func() { _ = logger.Sync() }()
-	zap.ReplaceGlobals(logger)
-	defer zap.ReplaceGlobals(zap.NewNop())
+	defer zap.ReplaceGlobals(logger)()
 
 	resetConcurrency()
 	overrideLibp2pTransportFunc(t)
@@ -351,8 +347,7 @@ func TestNewNetworkTransport_Concurrency_DeadlineExpires(t *testing.T) {
 func TestNewNetworkTransport_PanicDoesNotLeakTokens(t *testing.T) {
 	logger := zaptest.NewLogger(t)
 	defer func() { _ = logger.Sync() }()
-	zap.ReplaceGlobals(logger)
-	defer zap.ReplaceGlobals(zap.NewNop())
+	defer zap.ReplaceGlobals(logger)()
 
 	resetConcurrency()
 	overrideLibp2pTransportFunc(t)

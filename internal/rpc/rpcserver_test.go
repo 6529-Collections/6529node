@@ -101,9 +101,7 @@ func TestResponseWriter_StatusCodeCapture(t *testing.T) {
 
 	core, logs := observer.New(zap.InfoLevel)
 	testLogger := zap.New(core)
-	originalLogger := zap.L()
-	zap.ReplaceGlobals(testLogger)
-	defer zap.ReplaceGlobals(originalLogger)
+	defer zap.ReplaceGlobals(testLogger)()
 
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	require.NoError(t, err)

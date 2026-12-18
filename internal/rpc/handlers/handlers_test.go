@@ -127,11 +127,9 @@ func TestSetupHandlers_HandlerError(t *testing.T) {
 	globalLoggerReplaceMu.Lock()
 	defer globalLoggerReplaceMu.Unlock()
 
-	oldLogger := zap.L()
 	core, recorded := observer.New(zap.InfoLevel)
 	newLogger := zap.New(core)
-	zap.ReplaceGlobals(newLogger)
-	defer zap.ReplaceGlobals(oldLogger)
+	defer zap.ReplaceGlobals(newLogger)()
 
 	testHandler := func(r *http.Request) (any, error) {
 		return nil, errors.New("simulated handler error")
@@ -222,11 +220,9 @@ func TestSetupHandlers_JsonEncodingError(t *testing.T) {
 	globalLoggerReplaceMu.Lock()
 	defer globalLoggerReplaceMu.Unlock()
 
-	oldLogger := zap.L()
 	core, recorded := observer.New(zap.InfoLevel)
 	newLogger := zap.New(core)
-	zap.ReplaceGlobals(newLogger)
-	defer zap.ReplaceGlobals(oldLogger)
+	defer zap.ReplaceGlobals(newLogger)()
 
 	testHandler := func(r *http.Request) (any, error) {
 		return map[string]interface{}{"badValue": make(chan int)}, nil

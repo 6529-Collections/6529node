@@ -1,0 +1,6 @@
+version: "2"
+linters:
+  exclusions:
+    # Preserve v1's default EXC0001 handling for standard library calls.
+    presets:
+      - std-error-handling
