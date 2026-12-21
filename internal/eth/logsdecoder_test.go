@@ -321,9 +321,10 @@ func TestDefaultEthTransactionLogsDecoder_Decode(t *testing.T) {
 		var block100Transfers, block101Transfers []models.TokenTransfer
 		for _, group := range res {
 			if len(group) > 0 {
-				if group[0].BlockNumber == 100 {
+				switch group[0].BlockNumber {
+				case 100:
 					block100Transfers = group
-				} else if group[0].BlockNumber == 101 {
+				case 101:
 					block101Transfers = group
 				}
 			}
